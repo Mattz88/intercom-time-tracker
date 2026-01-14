@@ -1,419 +1,188 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time Tracker</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            padding: 20px;
-            background: #fff;
-            color: #333;
-        }
-        
-        .container {
-            max-width: 400px;
-        }
-        
-        h2 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: #1f1f1f;
-        }
-        
-        .form-group {
-            margin-bottom: 16px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #1f1f1f;
-        }
-        
-        input, textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-        }
-        
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #0b7cc4;
-        }
-        
-        textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-        
-        .readonly {
-            background-color: #f3f4f6;
-            color: #6b7280;
-        }
-        
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #0b7cc4;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        
-        button:hover {
-            background-color: #0968a8;
-        }
-        
-        button:disabled {
-            background-color: #d1d5db;
-            cursor: not-allowed;
-        }
-        
-        .message {
-            margin-top: 16px;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 14px;
-            display: none;
-        }
-        
-        .message.success {
-            background-color: #d1fae5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-        }
-        
-        .message.error {
-            background-color: #fee2e2;
-            color: #991b1b;
-            border: 1px solid #fecaca;
-        }
-        
-        .current-total {
-            margin-top: 20px;
-            padding: 12px;
-            background-color: #f9fafb;
-            border-radius: 6px;
-            border: 1px solid #e5e7eb;
-        }
-        
-        .current-total p {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 4px;
-        }
-        
-        .current-total .total {
-            font-size: 24px;
-            font-weight: 700;
-            color: #1f1f1f;
-        }
-        
-        .recent-entries {
-            margin-top: 20px;
-        }
-        
-        .recent-entries h3 {
-            font-size: 16px;
-            margin-bottom: 12px;
-            color: #1f1f1f;
-        }
-        
-        .entry {
-            padding: 12px;
-            background-color: #f9fafb;
-            border-radius: 6px;
-            border: 1px solid #e5e7eb;
-            margin-bottom: 8px;
-        }
-        
-        .entry-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
-        }
-        
-        .entry-hours {
-            font-weight: 600;
-            color: #0b7cc4;
-        }
-        
-        .entry-date {
-            font-size: 12px;
-            color: #6b7280;
-        }
-        
-        .entry-description {
-            font-size: 13px;
-            color: #4b5563;
-        }
-        
-        .loading {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid #fff;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-            margin-left: 8px;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Time Tracker</title>
 
-        .info-box {
-            margin-top: 20px;
-            padding: 12px;
-            background-color: #eff6ff;
-            border-radius: 6px;
-            border: 1px solid #bfdbfe;
-            font-size: 13px;
-            color: #1e40af;
-        }
-    </style>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 16px;
+    background: #ffffff;
+    color: #1f2937;
+}
+
+h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+.readonly {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #0b7cc4;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #9ca3af;
+}
+
+.message {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+}
+
+.success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <h2>Log Time Spent</h2>
-        
-        <form id="timeForm">
-            <div class="form-group">
-                <label for="customerName">Customer Name</label>
-                <input type="text" id="customerName" class="readonly" readonly>
-            </div>
-            
-            <div class="form-group">
-                <label for="companyName">Company Name</label>
-                <input type="text" id="companyName" class="readonly" readonly>
-            </div>
-            
-            <div class="form-group">
-                <label for="hours">Hours Spent</label>
-                <input type="number" id="hours" placeholder="0.0" step="0.25" min="0" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="description">Description</label>
-                <textarea id="description" placeholder="What work was completed?" required></textarea>
-            </div>
-            
-            <button type="submit" id="submitBtn">
-                Log Time
-            </button>
-        </form>
-        
-        <div id="message" class="message"></div>
-        
-        <div id="currentTotal" class="current-total" style="display: none;">
-            <p>Total hours for this company:</p>
-            <div class="total"><span id="totalHours">0</span> hours</div>
-        </div>
+<h2>Log Time</h2>
 
-        <div id="recentEntries" class="recent-entries" style="display: none;">
-            <h3>Recent Entries</h3>
-            <div id="entriesList"></div>
-        </div>
-
-        <div class="info-box">
-            <strong>Note:</strong> Time entries are stored in Intercom's company data attributes. You can view all entries in the company profile or export them using Intercom's data export feature.
-        </div>
+<form id="timeForm">
+    <div class="form-group">
+        <label>Customer</label>
+        <input id="customerName" class="readonly" readonly />
     </div>
 
-    <script src="https://js.intercomcdn.com/frame.latest.js"></script>
-    <script>
-        let intercomClient = null;
-        let currentCompany = null;
-        
-        // Initialize Intercom Canvas SDK
-        async function initialize() {
-            try {
-                intercomClient = await Intercom('getCanvasContext');
-                console.log('Intercom context loaded:', intercomClient);
-                
-                if (intercomClient.company) {
-                    currentCompany = intercomClient.company;
-                    await loadCompanyData();
-                } else {
-                    showMessage('No company found for this conversation', 'error');
-                }
-            } catch (error) {
-                console.error('Error initializing:', error);
-                showMessage('Error loading Intercom context', 'error');
-            }
+    <div class="form-group">
+        <label>Company</label>
+        <input id="companyName" class="readonly" readonly />
+    </div>
+
+    <div class="form-group">
+        <label>Hours</label>
+        <input id="hours" type="number" step="0.25" min="0" required />
+    </div>
+
+    <div class="form-group">
+        <label>Description</label>
+        <textarea id="description" required></textarea>
+    </div>
+
+    <button id="submitBtn" type="submit">Log Time</button>
+</form>
+
+<div id="message" class="message"></div>
+
+<script src="https://js.intercomcdn.com/frame.latest.js"></script>
+<script>
+let canvasContext = null;
+
+function showMessage(text, type) {
+    const el = document.getElementById("message");
+    el.textContent = text;
+    el.className = "message " + type;
+    el.style.display = "block";
+}
+
+async function init() {
+    try {
+        canvasContext = await Intercom("getCanvasContext");
+
+        if (!canvasContext?.company) {
+            showMessage("No company associated with this conversation", "error");
+            return;
         }
-        
-        // Load company data from Intercom
-        async function loadCompanyData() {
-            try {
-                // Populate form fields
-                const customerNameField = document.getElementById('customerName');
-                const companyNameField = document.getElementById('companyName');
-                
-                if (intercomClient.user && intercomClient.user.name) {
-                    customerNameField.value = intercomClient.user.name;
-                } else if (intercomClient.user && intercomClient.user.email) {
-                    customerNameField.value = intercomClient.user.email;
-                }
-                
-                if (currentCompany.name) {
-                    companyNameField.value = currentCompany.name;
-                }
-                
-                // Get existing time tracking data
-                const timeEntries = currentCompany.customAttributes?.time_entries || '[]';
-                const entries = JSON.parse(timeEntries);
-                
-                // Calculate and display total
-                const total = entries.reduce((sum, entry) => sum + (entry.hours || 0), 0);
-                document.getElementById('totalHours').textContent = total.toFixed(2);
-                document.getElementById('currentTotal').style.display = 'block';
-                
-                // Display recent entries
-                if (entries.length > 0) {
-                    displayRecentEntries(entries);
-                }
-                
-            } catch (error) {
-                console.error('Error loading company data:', error);
-            }
+
+        document.getElementById("companyName").value =
+            canvasContext.company.name || "—";
+
+        if (canvasContext.user?.name) {
+            document.getElementById("customerName").value = canvasContext.user.name;
+        } else if (canvasContext.user?.email) {
+            document.getElementById("customerName").value = canvasContext.user.email;
         }
-        
-        // Display recent time entries
-        function displayRecentEntries(entries) {
-            const entriesContainer = document.getElementById('entriesList');
-            const recentSection = document.getElementById('recentEntries');
-            
-            // Show last 5 entries
-            const recentEntries = entries.slice(-5).reverse();
-            
-            entriesContainer.innerHTML = recentEntries.map(entry => {
-                const date = new Date(entry.timestamp);
-                const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                
-                return `
-                    <div class="entry">
-                        <div class="entry-header">
-                            <span class="entry-hours">${entry.hours} hours</span>
-                            <span class="entry-date">${dateStr}</span>
-                        </div>
-                        <div class="entry-description">${entry.description}</div>
-                        ${entry.customerName ? `<div class="entry-date">by ${entry.customerName}</div>` : ''}
-                    </div>
-                `;
-            }).join('');
-            
-            recentSection.style.display = 'block';
-        }
-        
-        // Handle form submission
-        document.getElementById('timeForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            if (!currentCompany) {
-                showMessage('No company found for this conversation', 'error');
-                return;
-            }
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const messageDiv = document.getElementById('message');
-            
-            const hours = parseFloat(document.getElementById('hours').value);
-            const description = document.getElementById('description').value;
-            const customerName = document.getElementById('customerName').value;
-            
-            // Validate
-            if (!hours || !description) {
-                showMessage('Please fill in all fields', 'error');
-                return;
-            }
-            
-            // Disable button and show loading
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Saving<span class="loading"></span>';
-            messageDiv.style.display = 'none';
-            
-            try {
-                // Get existing entries
-                const timeEntries = currentCompany.customAttributes?.time_entries || '[]';
-                const entries = JSON.parse(timeEntries);
-                
-                // Add new entry
-                const newEntry = {
-                    timestamp: new Date().toISOString(),
-                    customerName: customerName,
-                    hours: hours,
-                    description: description
-                };
-                
-                entries.push(newEntry);
-                
-                // Calculate new total
-                const newTotal = entries.reduce((sum, entry) => sum + (entry.hours || 0), 0);
-                
-                // Update company custom attributes
-                await Intercom('updateCompanyAttributes', {
-                    companyId: currentCompany.id,
-                    customAttributes: {
-                        time_entries: JSON.stringify(entries),
-                        total_hours_logged: newTotal
-                    }
-                });
-                
-                // Update UI
-                document.getElementById('totalHours').textContent = newTotal.toFixed(2);
-                document.getElementById('currentTotal').style.display = 'block';
-                displayRecentEntries(entries);
-                
-                showMessage('Time logged successfully!', 'success');
-                
-                // Clear form
-                document.getElementById('hours').value = '';
-                document.getElementById('description').value = '';
-                
-            } catch (error) {
-                console.error('Error saving:', error);
-                showMessage('Error saving time entry: ' + error.message, 'error');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Log Time';
-            }
+
+    } catch (e) {
+        console.error(e);
+        showMessage("Failed to load Intercom context", "error");
+    }
+}
+
+document.getElementById("timeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+
+    const payload = {
+        companyId: canvasContext.company.id,
+        companyName: canvasContext.company.name,
+        customerName: document.getElementById("customerName").value,
+        hours: parseFloat(document.getElementById("hours").value),
+        description: document.getElementById("description").value,
+        timestamp: new Date().toISOString()
+    };
+
+    try {
+        // 🔴 Replace with your backend endpoint
+        await fetch("https://YOUR_BACKEND_ENDPOINT/log-time", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
         });
-        
-        function showMessage(text, type) {
-            const messageDiv = document.getElementById('message');
-            messageDiv.textContent = text;
-            messageDiv.className = `message ${type}`;
-            messageDiv.style.display = 'block';
-            
-            if (type === 'success') {
-                setTimeout(() => {
-                    messageDiv.style.display = 'none';
-                }, 5000);
-            }
-        }
-        
-        // Initialize when page loads
-        window.addEventListener('DOMContentLoaded', initialize);
-    </script>
+
+        showMessage("Time logged successfully", "success");
+        document.getElementById("hours").value = "";
+        document.getElementById("description").value = "";
+
+    } catch (err) {
+        console.error(err);
+        showMessage("Failed to save time entry", "error");
+    } finally {
+        btn.disabled = false;
+    }
+});
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
 </body>
 </html>
