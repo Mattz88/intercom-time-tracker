@@ -114,7 +114,7 @@ button:disabled {
 
 <script src="https://js.intercomcdn.com/frame.latest.js"></script>
 <script>
-let canvasContext = null;
+let context = null;
 
 function showMessage(text, type) {
     const el = document.getElementById("message");
@@ -125,20 +125,20 @@ function showMessage(text, type) {
 
 async function init() {
     try {
-        canvasContext = await Intercom("getCanvasContext");
+        context = await Intercom("getCanvasContext");
 
-        if (!canvasContext?.company) {
+        if (!context?.company) {
             showMessage("No company associated with this conversation", "error");
             return;
         }
 
         document.getElementById("companyName").value =
-            canvasContext.company.name || "—";
+            context.company.name || "—";
 
-        if (canvasContext.user?.name) {
-            document.getElementById("customerName").value = canvasContext.user.name;
-        } else if (canvasContext.user?.email) {
-            document.getElementById("customerName").value = canvasContext.user.email;
+        if (context.user?.name) {
+            document.getElementById("customerName").value = context.user.name;
+        } else if (context.user?.email) {
+            document.getElementById("customerName").value = context.user.email;
         }
 
     } catch (e) {
@@ -153,21 +153,22 @@ document.getElementById("timeForm").addEventListener("submit", async (e) => {
     const btn = document.getElementById("submitBtn");
     btn.disabled = true;
 
-    const payload = {
-        companyId: canvasContext.company.id,
-        companyName: canvasContext.company.name,
-        customerName: document.getElementById("customerName").value,
-        hours: parseFloat(document.getElementById("hours").value),
-        description: document.getElementById("description").value,
-        timestamp: new Date().toISOString()
-    };
+    const hours = parseFloat(document.getElementById("hours").value);
+    const description = document.getElementById("description").value;
+
+    if (!hours || !description) {
+        showMessage("Please fill in all fields", "error");
+        btn.disabled = false;
+        return;
+    }
 
     try {
-        // 🔴 Replace with your backend endpoint
-        await fetch("https://YOUR_BACKEND_ENDPOINT/log-time", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+        await Intercom("trackEvent", "time_logged", {
+            hours: hours,
+            description: description,
+            company_id: context.company.id,
+            company_name: context.company.name,
+            customer_name: document.getElementById("customerName").value
         });
 
         showMessage("Time logged successfully", "success");
@@ -176,7 +177,7 @@ document.getElementById("timeForm").addEventListener("submit", async (e) => {
 
     } catch (err) {
         console.error(err);
-        showMessage("Failed to save time entry", "error");
+        showMessage("Failed to log time", "error");
     } finally {
         btn.disabled = false;
     }
